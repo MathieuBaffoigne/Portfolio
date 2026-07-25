@@ -105,6 +105,16 @@ const personSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />}
 
+    <script is:inline>
+      window.goatcounter = { no_onload: true };
+    </script>
+    <script
+      data-goatcounter="https://mb-website-portfolio.goatcounter.com/count"
+      async
+      src="//gc.zgo.at/count.js"
+      is:inline
+    ></script>
+
     <ClientRouter />
     <script is:inline>
       (function () {
@@ -148,6 +158,19 @@ const personSchema = {
         items.forEach((el) => observer.observe(el));
       }
       document.addEventListener("astro:page-load", initReveal);
+    </script>
+    <script>
+      // count.js loads async, so it may not be ready yet when astro:page-load
+      // fires (including on the very first page load) — retry until it is.
+      function trackPageview() {
+        const goatcounter = (window as any).goatcounter;
+        if (goatcounter?.count) {
+          goatcounter.count({ path: location.pathname + location.search });
+        } else {
+          setTimeout(trackPageview, 50);
+        }
+      }
+      document.addEventListener("astro:page-load", trackPageview);
     </script>
   </body>
 </html>
