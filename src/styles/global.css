@@ -89,6 +89,15 @@ nav:has(.nav-link:hover) .nav-link.is-active:not(:hover)::after {
   transform: scaleX(0);
 }
 
+/* The mobile-nav checkbox is sr-only (focusable, not display:none) so it stays
+   reachable by keyboard/screen readers; peer-* can't target its preceding
+   label (Tailwind's peer relies on DOM order), so mirror the focus ring onto
+   the label via :has() instead, which doesn't care about order. */
+header:has(#nav-toggle:focus-visible) label[for="nav-toggle"] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
 /* Makes an entire card hoverable/clickable via one link, while a sibling
    link (e.g. a secondary "code" link) stays independently clickable on top —
    avoids nesting <a> tags, which HTML doesn't allow. */
