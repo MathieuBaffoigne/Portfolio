@@ -14,5 +14,5 @@ Le site que vous êtes en train de consulter. L'objectif était simple : rester 
 ## Détails techniques
 
 - Rendu statique par défaut, JavaScript uniquement là où il apporte quelque chose (thème, détection de langue, animations d'apparition).
-- Contenu (blog, projets) géré via les content collections d'Astro, disponible en français et en anglais.
+- Contenu (projets) géré via les content collections d'Astro, disponible en français et en anglais.
 - Polices système, transitions de page natives : pas de dépendance superflue.

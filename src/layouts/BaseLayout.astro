@@ -9,7 +9,6 @@ interface Props {
   title: string;
   description?: string;
   altPath?: string;
-  rssHref?: string;
   jsonLd?: Record<string, unknown>;
   noindex?: boolean;
 }
@@ -18,7 +17,6 @@ const {
   title,
   description = "Portfolio de Mathieu Baffoigne — Développeur fullstack (Angular, Python, AWS).",
   altPath,
-  rssHref,
   jsonLd,
   noindex,
 } = Astro.props;
@@ -93,15 +91,6 @@ const personSchema = {
         <link rel="alternate" hreflang="en" href={enHref} />
       </>
     )}
-    {rssHref && (
-      <link
-        rel="alternate"
-        type="application/rss+xml"
-        title={lang === "en" ? "Blog RSS feed" : "Flux RSS du blog"}
-        href={rssHref}
-      />
-    )}
-
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} is:inline />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />}
 

@@ -13,13 +13,11 @@ export const ui = {
     "nav.projects": "Projets",
     "nav.skills": "Compétences",
     "nav.journey": "Parcours",
-    "nav.blog": "Blog",
     "nav.contact": "Contact",
     "nav.home.href": "/",
     "nav.projects.href": "/projets",
     "nav.skills.href": "/competences",
     "nav.journey.href": "/parcours",
-    "nav.blog.href": "/blog",
     "nav.contact.href": "/contact",
     "footer.built": "Construit avec Astro & Tailwind CSS.",
     "card.demo": "Démo",
@@ -38,13 +36,11 @@ export const ui = {
     "nav.projects": "Projects",
     "nav.skills": "Skills",
     "nav.journey": "Journey",
-    "nav.blog": "Blog",
     "nav.contact": "Contact",
     "nav.home.href": "/en",
     "nav.projects.href": "/en/projects",
     "nav.skills.href": "/en/skills",
     "nav.journey.href": "/en/journey",
-    "nav.blog.href": "/en/blog",
     "nav.contact.href": "/en/contact",
     "footer.built": "Built with Astro & Tailwind CSS.",
     "card.demo": "Demo",
@@ -71,7 +67,7 @@ export function useTranslations(lang: string | undefined) {
   };
 }
 
-const NAV_SLOTS = ["home", "projects", "skills", "journey", "blog", "contact"] as const;
+const NAV_SLOTS = ["home", "projects", "skills", "journey", "contact"] as const;
 
 export const navItems = (lang: string | undefined) => {
   const t = useTranslations(lang);
